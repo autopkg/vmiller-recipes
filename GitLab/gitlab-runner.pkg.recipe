@@ -4,13 +4,19 @@
 <dict>
 	<key>Description</key>
 	<string>Downloads and packages the latest macOS gitlab-runner binary.
-	ARCH should be set to arm64 for apple silicon to amd64 for intel</string>
+	ARCH should be set to arm64 for apple silicon to amd64 for intel.
+	You need the gitlab_files and scripts folder stored locally and edit the Input variables LAUNCHAGENTPATH and SCRIPTS wir pre and postinstall scripts for the package.
+	It is possible to have those in your AutoPKG recipe overrides folder and edit the LaunchAgent if needed.</string>
 	<key>Identifier</key>
 	<string>com.github.vmiller.pkg.gitlab-runner</string>
 	<key>Input</key>
 	<dict>
 		<key>NAME</key>
 		<string>gitlab-runner</string>
+		<key>LAUNCHAGENTPATH</key>
+		<string>/change/path/to/copied/gitlab_files/directory</string>
+		<key>SCRIPTS</key>
+		<string>/change/path/to/copied/scripts/directory</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0</string>
@@ -51,7 +57,7 @@
 				<key>destination_path</key>
 				<string>%RECIPE_CACHE_DIR%/pkgroot/Library/LaunchAgents</string>
 				<key>source_path</key>
-				<string>%RECIPE_DIR%/gitlab_files/com.gitlab.gitlab-runner.plist</string>
+				<string>%LAUNCHAGENTPATH%/gitlab_files/com.gitlab.gitlab-runner.plist</string>
 			</dict>
 			<key>Processor</key>
 			<string>Copier</string>
@@ -133,7 +139,7 @@
 					<key>pkgname</key>
 					<string>%NAME%-%ARCH%-%version%</string>
 					<key>scripts</key>
-					<string>Scripts</string>
+					<string>%SCRIPTS$</string>
 					<key>version</key>
 					<string>%version%</string>
 				</dict>
