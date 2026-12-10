@@ -57,7 +57,7 @@
 				<key>destination_path</key>
 				<string>%RECIPE_CACHE_DIR%/pkgroot/Library/LaunchAgents</string>
 				<key>source_path</key>
-				<string>%LAUNCHAGENTPATH%/gitlab_files/com.gitlab.gitlab-runner.plist</string>
+				<string>%LAUNCHAGENTPATH%/com.gitlab.gitlab-runner.plist</string>
 			</dict>
 			<key>Processor</key>
 			<string>Copier</string>
@@ -139,7 +139,7 @@
 					<key>pkgname</key>
 					<string>%NAME%-%ARCH%-%version%</string>
 					<key>scripts</key>
-					<string>%SCRIPTS$</string>
+					<string>%SCRIPTS%</string>
 					<key>version</key>
 					<string>%version%</string>
 				</dict>
